@@ -112,6 +112,34 @@
     window.addEventListener("resize", updateActiveLink);
   }
 
+  var buttons = document.querySelectorAll(".btn");
+  Array.prototype.forEach.call(buttons, function (btn) {
+    var releaseTimer = null;
+
+    function press() {
+      clearTimeout(releaseTimer);
+      btn.classList.add("is-pressed");
+    }
+
+    function release(delay) {
+      clearTimeout(releaseTimer);
+      releaseTimer = setTimeout(function () {
+        btn.classList.remove("is-pressed");
+      }, delay);
+    }
+
+    btn.addEventListener("pointerdown", press);
+    btn.addEventListener("pointerup", function () {
+      release(150);
+    });
+    btn.addEventListener("pointercancel", function () {
+      release(0);
+    });
+    btn.addEventListener("pointerleave", function () {
+      release(0);
+    });
+  });
+
   var revealItems = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     var observer = new IntersectionObserver(

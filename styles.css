@@ -200,6 +200,7 @@ button {
   border: 0;
   background: none;
   cursor: pointer;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -239,7 +240,8 @@ button {
   transform: translateY(3px);
 }
 
-.btn:active .btn-face {
+.btn:active .btn-face,
+.btn.is-pressed .btn-face {
   transform: translateY(10px);
   background: var(--btn-face-pressed);
   border-color: var(--btn-border-pressed);
@@ -259,7 +261,9 @@ button {
   transform: translateY(3px);
 }
 
-.btn-secondary:active .btn-face {
+.btn-secondary:active .btn-face,
+.btn-secondary.is-pressed .btn-face {
+  transform: translateY(10px);
   background: var(--btn-face-pressed);
   border-color: var(--btn-border-pressed);
 }
