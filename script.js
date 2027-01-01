@@ -107,9 +107,18 @@
   }
 
   if (sections.length) {
+    var scrollTicking = false;
+    var onScroll = function () {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      window.requestAnimationFrame(function () {
+        updateActiveLink();
+        scrollTicking = false;
+      });
+    };
     updateActiveLink();
-    window.addEventListener("scroll", updateActiveLink, { passive: true });
-    window.addEventListener("resize", updateActiveLink);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
   }
 
   var buttons = document.querySelectorAll(".btn");
